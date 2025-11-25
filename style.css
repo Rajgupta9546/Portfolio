@@ -1,0 +1,501 @@
+/* GLOBAL STYLES & VARIABLES */
+:root {
+    /* Light Mode Variables (Default) */
+    --primary-color: #007bff; 
+    --secondary-color: #0056b3; 
+    --background-color: #f4f4f4;
+    --text-color: #333;
+    --card-background: #fff;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    --nav-bg: #ffffff;
+    --nav-text: #100b0b;
+}
+
+/* Dark Mode Variables */
+.dark-mode {
+    --primary-color: #5d9cec;
+    --secondary-color: #3b7ac8;
+    --background-color: #121212; 
+    --text-color: #e0e0e0;
+    --card-background: #1e1e1e;
+    --shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    --nav-bg: #1e1e1e;
+    --nav-text: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif; 
+    /* Animations and transitions (Task 10) */
+    transition: background-color 0.5s, color 0.5s, box-shadow 0.5s; 
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.highlight {
+    color: var(--primary-color);
+}
+
+section {
+    padding: 100px 10%;
+    min-height: 80vh;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 2.5em;
+}
+
+/* --- HEADER & NAV (Fixed Navbar & Toggle) --- */
+.header {
+    width: 100%;
+    position: fixed; 
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    background-color: var(--nav-bg);
+    box-shadow: var(--shadow);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10%;
+}
+
+.logo {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li a {
+    color: var(--nav-text);
+    margin: 0 15px;
+    font-weight: 500;
+}
+
+.nav-links li a:hover {
+    color: var(--primary-color);
+}
+
+/* Static Day/Night Toggle Style */
+.theme-toggle {
+    background-color: var(--card-background);
+    border: 1px solid var(--text-color);
+    color: var(--text-color);
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+.dark-mode .theme-toggle {
+    color: var(--primary-color); 
+    border-color: var(--primary-color);
+}
+
+
+/* --- BUTTON STYLING (General) --- */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.3s; 
+}
+
+.btn:hover {
+    background-color: var(--secondary-color);
+    transform: translateY(-3px); 
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* --- HOME SECTION --- */
+.home-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+    padding-top: 150px;
+}
+
+.home-content {
+    max-width: 50%;
+}
+
+.name-heading {
+    font-size: 3em;
+    margin-bottom: 18px;
+    line-height: 1.1;
+}
+
+.social-icons {
+    margin-bottom: 20px;
+}
+
+.social-icons a {
+    font-size: 1.8em;
+    margin-right: 20px;
+    color: var(--text-color);
+}
+
+.social-icons a:hover {
+    color: var(--primary-color);
+    transform: scale(1.2);
+}
+
+/* Profile Image Size */
+.home-image {
+    width: 350px; 
+    height: 450px;
+     overflow: hidden; 
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+.home-image:hover{
+    transform: scale(1.05);
+    box-shadow:0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.home-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+
+/* --- ABOUT SECTION --- */
+.about-container {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+}
+
+/* About Image Size */
+.about-image {
+    width: 800px;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* --- SKILLS SECTION (Linear Progress Indicators) --- */
+.skills-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 50px;
+    padding:10px;
+    height: 100%;
+    width: 100%;
+}
+
+.linear-skills {
+    width: 70%;
+}
+
+.skill-item {
+    margin-bottom: 25px;
+}
+
+.progress-bar-container {
+    background-color: var(--card-background);
+    height: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--primary-color);
+    transition: width 1s ease-out; 
+    width: 0; 
+}
+
+.progress-bar-container span {
+    position: absolute;
+    right: 10px;
+    top: 0;
+    line-height: 20px;
+    color: var(--nav-text);
+    font-size: 0.8em;
+    font-weight: 600;
+}
+
+/* --- CERTIFICATIONS  (Card Styling) --- */
+.certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.cert-card {
+     background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 10px;
+     box-shadow: var(--shadow); 
+    text-align: center;
+    transition: transform 0.3s;
+}
+.cert-card{
+    background-color: rgb(18, 177, 156);
+}
+
+/* --- Project Section --- */       
+
+.projects-section {
+    padding: 50px ;
+    text-align: center;
+     
+}
+
+.section-heading {
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.highlight {
+    color: #007bff;
+}
+
+/* --- Row Layout --- */
+.row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+/* --- Card Style --- */
+.card {
+    width: 320px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+    position: relative;
+     background-color: var(--card-background);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.image-box {
+    position: relative;
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+/* --- Overlay --- */
+.overlay {
+    position: absolute;
+    bottom: -100%;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 30px;
+    text-align: center;
+    transition: bottom 0.5s ease;
+}
+
+.image-box:hover img {
+    transform: scale(1.1);
+}
+
+.image-box:hover .overlay {
+    bottom: 0;
+}
+
+/* --- Overlay Text --- */
+.overlay h3 {
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.overlay p {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.overlay .btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 16px;
+    background: #fff;
+    color: #333;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+
+
+
+
+
+/* --- CONTACT SECTION --- */
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-form input, .contact-form textarea {
+    padding: 15px;
+    border: 1px solid var(--text-color);
+    border-radius: 5px;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    font-size: 1em;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.submit-btn {
+    align-self: center;
+}
+
+/* --- FOOTER (Call & Email button/info) --- */
+.footer {
+    background-color: var(--nav-bg);
+    color: var(--nav-text);
+    padding: 30px 10%;
+    text-align: center;
+    border-top: 1px solid rgba(100, 100, 100, 0.2);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.call-email p {
+    margin: 5px 0;
+}
+
+.footer-social a {
+    font-size: 1.5em;
+    margin: 0 10px;
+    color: var(--primary-color);
+}
+
+.footer-social a:hover {
+    transform: scale(1.3); 
+}
+
+
+/* --- RESPONSIVE DESIGN (Media Queries for iPad Mini & Samsung Galaxy) --- */
+
+/* Tablet (iPad Mini: max-width: 768px) */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none; 
+    }
+    
+    .home-section {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 100px;
+    }
+
+    .home-content, .home-image {
+        max-width: 100%;
+    }
+
+    .home-image {
+        order: -1; 
+        margin-bottom: 30px;
+        width: 300px; 
+        height: 400px;
+    }
+
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-image {
+        order: -1;
+        width: 250px;
+        height: 350px;
+    }
+
+    .skills-container {
+        flex-direction: column;
+    }
+    .linear-skills, .circular-skills {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+}
+
+/* Mobile (Samsung Galaxy S8+: max-width: 480px) */
+@media (max-width: 480px) {
+    section {
+        padding: 50px 5%;
+    }
+
+    .name-heading {
+        font-size: 2em;
+    }
+
+    .home-image {
+        width: 250px;
+        height: 350px;
+    }
+    
+    .footer-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
